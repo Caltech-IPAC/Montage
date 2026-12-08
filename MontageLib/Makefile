@@ -170,11 +170,14 @@ lib: pgm
 			DiffFitExec/montageDiffFitExec.o \
 			ProjExec/montageProjExec.o 
 
-pythonlibs: pgm
+# pythonlibs copies objects that pgm builds. In system mode it only
+# refuses, so it must not build pgm first.
 ifeq ($(USE_SYSTEM_CFITSIO),1)
+pythonlibs:
 		@echo "ERROR: pythonlibs (the MontagePy wheel objects) needs the bundled CFITSIO; rebuild with USE_SYSTEM_CFITSIO=0 after 'make clean'." >&2
 		@exit 1
-endif
+else
+pythonlibs: pgm
 		rm -f ../python/MontagePy/lib/*.o
 		mkdir -p ../python/MontagePy/lib
 		cp util/checkFile.o util/checkHdr.o util/checkWCS.o \
@@ -267,6 +270,7 @@ endif
 
 		cp ../lib/src/two_plane_v1.1/distort.o       ../python/MontagePy/lib/two_plane_distort.o
 		cp ../lib/src/wcssubs3.9.0_montage/distort.o ../python/MontagePy/lib/distort.o
+endif
 
 doc:
 			$(CC) -o mLibDoc mLibDoc.c
