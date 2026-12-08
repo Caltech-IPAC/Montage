@@ -7,7 +7,18 @@ Montage: Astronomical Image Mosaics, Examination, and Visualization
 ![GitHub Repo Size](https://img.shields.io/github/repo-size/Caltech-IPAC/Montage)
 ![Lines of code](https://img.shields.io/tokei/lines/github/Caltech-IPAC/Montage)
 
-Montage 7.0 adds two major capabilities.  The first is a set of tools
+Montage 8.0 is mostly about building, testing and security. The
+bundled CFITSIO is now 4.7.0, with the fix for CVE-2026-115504. Every
+Makefile takes CC, CFLAGS, CPPFLAGS and LDFLAGS from the environment,
+and Montage can optionally be built against an installed CFITSIO (see
+"Building against a system CFITSIO" below). Montage builds with GCC 15
+and C23 and on RHEL 9 (x86_64 and aarch64). `make test` runs a
+regression suite, and GitHub Actions builds and tests every change on
+Ubuntu and RHEL 9 and builds the MontagePy wheels. 8.0 also fixes a
+number of bugs, several of which affected repeated MontagePy calls in
+one session. See ChangeHistory for details.
+
+Montage 7.0 added two major capabilities.  The first is a set of tools
 for building HiPS map.  HiPS (Hierarchical Progressive Surveys) is a
 hierarchical tiling mechanism which allows one to access, visualize
 and browse seamlessly image data and in particular large-scale, 
@@ -37,7 +48,8 @@ be used to build custom wheels locally. See the
 [MontagePy README](python/MontagePy/README.md) for installation
 instructions.
 
-The Montage 6.0 release can be accessed via git tag "v6.1".
+The Montage 8.0 release is git tag "v8.0". The Montage 6.0 release can
+be accessed via git tag "v6.1".
 
 --------------
 

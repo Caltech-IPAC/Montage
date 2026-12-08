@@ -2,6 +2,53 @@
 Montage Release Change History
 
 
+8.0   08Dec2026    Version 8.0 is mostly about building, testing and
+                   security rather than new modules, but the build changes
+                   are large enough to warrant a new major version.
+
+                   Security: the bundled CFITSIO goes from 3.49 to 4.7.0
+                   (with zlib 1.3.2) and carries the fix for CVE-2026-115504,
+                   an out-of-bounds read of oversized variable-length strings.
+
+                   Building: every Makefile now honours CC, CFLAGS, CPPFLAGS
+                   and LDFLAGS from the environment (for distribution
+                   packaging), with defaults of cc and -Wall -g -O2 for all
+                   code, including bundled libraries that used to be built
+                   without optimization.  Montage can optionally be built
+                   against an installed CFITSIO (USE_SYSTEM_CFITSIO=1),
+                   which is refused if that CFITSIO lacks the CVE fix.
+                   Montage builds with GCC 15 and C23, and on RHEL 9 for
+                   both x86_64 and aarch64.
+
+                   Testing: "make test" runs a regression suite, and GitHub
+                   Actions builds and tests every change on Ubuntu (GCC 13
+                   and GCC 15) and RHEL 9 (x86_64 and aarch64), builds and
+                   tests the MontagePy wheels, and compares program output
+                   against the base branch.
+
+                   New: mCoord, and a React (Plotly/Dash) mViewer component.
+
+                   Fixes: mMakeHdr could take its input coordinate system
+                   from uninitialized memory, so repeated MontagePy calls
+                   gave different headers; mHistogram, mViewer and mJPEG
+                   read image sizes into variables too small for them;
+                   mProjExec ignored energyMode; mHPXCoord2Tile and mExamine
+                   lacked an obstime argument; mMakeImg and mSubHdr could
+                   append headers to stale buffers; mImgtbl leaked file
+                   descriptors on gzipped images; mDiff leaked buffers on
+                   error paths; and every library function now clears its
+                   whole return structure.
+
+                   MontagePy 2.4.0 accompanies this release: arguments reach
+                   the library in the right order, it builds with Cython 3,
+                   and wheels for CPython 3.9 to 3.15 on Linux x86_64 and
+                   macOS (arm64 and x86_64) are built and tested in GitHub
+                   Actions and published on GitHub Releases.
+
+                   Because of the -O2 default, some floating-point output
+                   differs from 7.0 in the last digits (about 1e-10).
+
+
 7.0   01Jul2020    There are some general functional additions (such as mAddMem 
                    to do final mosaic coaddition in memory instead of a line at
                    a time) but the pricipal addition in 7.0 is a set of utilities
