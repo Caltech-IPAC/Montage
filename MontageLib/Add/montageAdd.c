@@ -355,7 +355,7 @@ struct mAddReturn *mAdd(char *inpath, char *tblfile, char *template_file, char *
 
    returnStruct = (struct mAddReturn *)malloc(sizeof(struct mAddReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

@@ -106,7 +106,7 @@ struct mArchiveListReturn *mArchiveList(char *survey, char *band, char *location
 
    returnStruct = (struct mArchiveListReturn *)malloc(sizeof(struct mArchiveListReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

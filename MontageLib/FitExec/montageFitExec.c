@@ -97,7 +97,7 @@ struct mFitExecReturn *mFitExec(char *tblfile, char *fitfile, char *diffdir, int
    
    returnStruct = (struct mFitExecReturn *)malloc(sizeof(struct mFitExecReturn));
    
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
    returnStruct->status = 1;
 

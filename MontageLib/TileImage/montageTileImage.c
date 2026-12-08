@@ -89,7 +89,7 @@ struct mTileImageReturn *mTileImage(char *input_file, char *output_base, int hdu
 
    returnStruct = (struct mTileImageReturn *)malloc(sizeof(struct mTileImageReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

@@ -291,7 +291,7 @@ struct mProjectCubeReturn *mProjectCube(char *input_file, char *output_file, cha
 
    returnStruct = (struct mProjectCubeReturn *)malloc(sizeof(struct mProjectCubeReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

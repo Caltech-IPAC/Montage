@@ -127,7 +127,7 @@ struct mHistogramReturn *mHistogram(char *grayfile, char *histfile, int xminin, 
 
    returnStruct = (struct mHistogramReturn *)malloc(sizeof(struct mHistogramReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

@@ -59,7 +59,7 @@ struct mArchiveExecReturn *mArchiveExec(char *tblfile, char *inpath, int nrestar
 
    returnStruct = (struct mArchiveExecReturn *)malloc(sizeof(struct mArchiveExecReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
    returnStruct->status = 1;
 

@@ -279,7 +279,7 @@ struct mCoverageCheckReturn *mCoverageCheck(char *infile, char *outfile, int mod
 
    returnStruct = (struct mCoverageCheckReturn *)malloc(sizeof(struct mCoverageCheckReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

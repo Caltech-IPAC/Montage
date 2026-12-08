@@ -145,7 +145,7 @@ struct mFitplaneReturn *mFitplane(char *input_file, int nofit, int levelOnly, in
 
    returnStruct = (struct mFitplaneReturn *)malloc(sizeof(struct mFitplaneReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

@@ -545,7 +545,7 @@ of applying the right tranforms to the planes associated with each iteration.
 
    returnStruct = (struct mBgModelReturn *)malloc(sizeof(struct mBgModelReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

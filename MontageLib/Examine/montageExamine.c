@@ -152,7 +152,7 @@ struct mExamineReturn * mExamine(char *infile, int areaMode, int hdu, int plane3
 
    returnStruct = (struct mExamineReturn *)malloc(sizeof(struct mExamineReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

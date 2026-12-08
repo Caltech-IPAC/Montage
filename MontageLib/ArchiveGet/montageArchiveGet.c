@@ -69,7 +69,7 @@ struct mArchiveGetReturn *mArchiveGet(char *url, char *datafile, int timeout, in
 
    returnStruct = (struct mArchiveGetReturn *)malloc(sizeof(struct mArchiveGetReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

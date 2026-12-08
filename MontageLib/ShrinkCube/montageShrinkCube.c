@@ -155,7 +155,7 @@ struct mShrinkCubeReturn *mShrinkCube(char *input_file, char *output_file, doubl
 
    returnStruct = (struct mShrinkCubeReturn *)malloc(sizeof(struct mShrinkCubeReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

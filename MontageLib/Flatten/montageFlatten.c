@@ -50,7 +50,7 @@ struct mFlattenReturn *mFlatten(char *infile, char *outfile, int levelOnly, int 
 
    returnStruct = (struct mFlattenReturn *)malloc(sizeof(struct mFlattenReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
    returnStruct->status = 1;
 

@@ -238,7 +238,7 @@ struct mMakeHdrReturn *mMakeHdr(char *tblfile, char *template, char *csysin, dou
 
    returnStruct = (struct mMakeHdrReturn *)malloc(sizeof(struct mMakeHdrReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

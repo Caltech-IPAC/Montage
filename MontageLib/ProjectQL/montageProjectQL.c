@@ -262,7 +262,7 @@ struct mProjectQLReturn *mProjectQL(char *input_file, char *ofile, char *templat
 
    returnStruct = (struct mProjectQLReturn *)malloc(sizeof(struct mProjectQLReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

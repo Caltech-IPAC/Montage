@@ -134,7 +134,7 @@ struct mBackgroundReturn *mBackground(char *input_file, char *ofile, double A, d
 
    returnStruct = (struct mBackgroundReturn *)malloc(sizeof(struct mBackgroundReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

@@ -279,7 +279,7 @@ struct mAddCubeReturn *mAddCube(char *inpath, char *tblfile, char *template_file
 
    returnStruct = (struct mAddCubeReturn *)malloc(sizeof(struct mAddCubeReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

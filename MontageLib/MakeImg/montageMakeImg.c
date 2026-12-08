@@ -238,7 +238,7 @@ struct mMakeImgReturn  *mMakeImg(char *template_file, char *output_file, char *l
 
    returnStruct = (struct mMakeImgReturn *)malloc(sizeof(struct mMakeImgReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

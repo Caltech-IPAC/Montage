@@ -86,7 +86,7 @@ struct mHdrReturn *mHdr(char *locstr, double width, double height, char *outfile
 
    returnStruct = (struct mHdrReturn *)malloc(sizeof(struct mHdrReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;
