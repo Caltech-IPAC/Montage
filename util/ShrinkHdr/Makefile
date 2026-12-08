@@ -4,22 +4,12 @@
 # -------  ---------------  -------  -----------------------
 # 1.0      John Good        25Sep04  Original SunOS Makefile
 
-.SUFFIXES:
-.SUFFIXES: .c .o
-
+CPPFLAGS +=	-I. -I../../lib/include -I../../Montage -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 $(CFITSIO_CFLAGS)
 CFITSIO_LIBS ?= -lcfitsio
-CC     =	gcc -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
-CFLAGS =	-g -O2 -I. -I../../lib/include -I../../Montage $(CFITSIO_CFLAGS)
-LIBS   =	-L../../lib -lwcs -lcoord $(CFITSIO_LIBS) -ljpeg -lm
+LIBS      =	-L../../lib -lwcs -lcoord $(CFITSIO_LIBS) -ljpeg -lm
 
-.c.o:
-		$(CC) $(CFLAGS)  -c  $*.c
-
-mShrinkHdr:	mShrinkHdr.o
-		$(CC) -o mShrinkHdr mShrinkHdr.o \
-		../../Montage/checkHdr.o   \
-		../../Montage/checkWCS.o   \
-		$(LIBS)
+mShrinkHdr: mShrinkHdr.o ../../Montage/checkHdr.o ../../Montage/checkWCS.o
+	$(CC) $(LDFLAGS) -o $@ $^ $(LIBS)
 
 install:
 		cp mShrinkHdr ../../bin

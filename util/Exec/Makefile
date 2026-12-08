@@ -4,24 +4,14 @@
 # -------  ---------------  -------  -----------------------
 # 1.0      John Good        04Oct05  Original SunOS Makefile
 
-.SUFFIXES:
-.SUFFIXES: .c .o
-
+CPPFLAGS +=	-I. -I../../lib/include -I../../Montage -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 $(CFITSIO_CFLAGS)
 CFITSIO_LIBS ?= -lcfitsio
-CC     =	gcc -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
-CFLAGS =	-g -O2 -I. -I../../lib/include -I../../Montage $(CFITSIO_CFLAGS)
-LIBS   =	-L../../lib -lsvc -lmtbl -lcmd -lwcs $(CFITSIO_LIBS) -lcoord -lboundaries -lm
-
-.c.o:
-		$(CC) $(CFLAGS)  -c  $*.c
+LIBS      =	-L../../lib -lsvc -lmtbl -lcmd -lwcs $(CFITSIO_LIBS) -lcoord -lboundaries -lm
 
 all:		mExec
 
-mExec:		mExec.o
-		$(CC) -o mExec mExec.o \
-		../../Montage/debugCheck.o   \
-		../../Montage/filePath.o   \
-		$(LIBS)
+mExec: mExec.o ../../Montage/debugCheck.o ../../Montage/filePath.o
+	$(CC) $(LDFLAGS) -o $@ $^ $(LIBS)
 
 install:
 		cp mExec ../../bin
