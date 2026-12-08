@@ -65,7 +65,7 @@ pgm:
 		(cd FitExec       && $(MAKE) && $(MAKE) install)
 		(cd ProjExec      && $(MAKE) && $(MAKE) install)
 
-lib:
+lib: pgm
 		rm -f libmontage.a libmontage.so libmontagepy.so
 		ar q  libmontage.a \
 			util/checkFile.o util/checkHdr.o util/checkWCS.o \
@@ -170,7 +170,7 @@ lib:
 			DiffFitExec/montageDiffFitExec.o \
 			ProjExec/montageProjExec.o 
 
-pythonlibs:
+pythonlibs: pgm
 ifeq ($(USE_SYSTEM_CFITSIO),1)
 		@echo "ERROR: pythonlibs (the MontagePy wheel objects) needs the bundled CFITSIO; rebuild with USE_SYSTEM_CFITSIO=0 after 'make clean'." >&2
 		@exit 1
