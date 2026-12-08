@@ -40,4 +40,14 @@ echo
 echo "'make install' will install in $prefix/bin"
 echo
 
-echo -n  "montage_prefix=$prefix" > config.make
+# config.make also holds the default compiler and flags (see the top-level
+# Makefile); keep them in step with the tracked config.make.
+cat > config.make <<EOF
+montage_prefix=$prefix
+
+# Defaults for compiler and compiler flags
+export CC 	?= cc
+export CPPFLAGS ?=
+export CFLAGS 	?= -Wall -g -O2
+export LDFLAGS 	?=
+EOF

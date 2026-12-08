@@ -89,7 +89,8 @@ such as curl or bzip2) use pkg-config, with CFITSIO_STATIC=1 ("pkg-config
 --libs --static") for a static libcfitsio.a, or explicit flags. A shared
 library outside the loader's search path given by explicit flags needs
 -Wl,-rpath,<libdir> in CFITSIO_LIBS or LD_LIBRARY_PATH. The selection
-lives in cfitsio.make; ./configure only sets the install prefix. If
+lives in cfitsio.make; ./configure only sets the install prefix (and
+rewrites the default compiler flags in config.make). If
 CFITSIO_LIBS is set (also from the environment), CFITSIO_DIR is ignored
 and make prints a warning. CFITSIO_STATIC applies only to pkg-config; it
 has no effect with CFITSIO_DIR or explicit flags.
