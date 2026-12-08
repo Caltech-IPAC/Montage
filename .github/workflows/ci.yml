@@ -1,6 +1,7 @@
 # Build Montage and run `make test` on every pull request and on pushes
 # to main. GCC 13 is the default compiler on the Ubuntu 24.04 runner.
 # GCC 15 (C23 by default) runs in an Ubuntu 26.04 container.
+# RHEL 9 (GCC 11) runs in a Red Hat UBI 9 container on x86_64 and aarch64.
 # Pull requests also compare output from the base and merge builds.
 # A PR meant to change output will fail this job. The log lists differing files.
 # The python jobs build and install MontagePy wheels, then run installed-wheel
@@ -88,6 +89,35 @@ jobs:
         run: make
       - name: Test
         run: REQUIRE_C23=1 make test
+
+  rhel9:
+    name: RHEL 9 (UBI 9, ${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    container: registry.access.redhat.com/ubi9/ubi:latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Install build tools
+        run: dnf install -y -q gcc make perl findutils diffutils which file patch
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show system
+        run: |
+          cat /etc/redhat-release
+          gcc --version | sed -n 1p
+          uname -m
+      - name: Build
+        run: make
+      - name: Test
+        run: make test
 
   output-compare:
     name: Output comparison (Ubuntu 24.04)
