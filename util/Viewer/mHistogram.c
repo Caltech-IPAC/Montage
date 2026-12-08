@@ -328,11 +328,11 @@ int main(int argc, char **argv)
    }
 
    status = 0;
-   if(fits_read_key(grayfptr, TLONG, "NAXIS1", &naxis1, (char *)NULL, &status))
+   if(fits_read_key(grayfptr, TINT, "NAXIS1", &naxis1, (char *)NULL, &status))
       printFitsError(status);
 
    status = 0;
-   if(fits_read_key(grayfptr, TLONG, "NAXIS2", &naxis2, (char *)NULL, &status))
+   if(fits_read_key(grayfptr, TINT, "NAXIS2", &naxis2, (char *)NULL, &status))
       printFitsError(status);
 
    if(debug)

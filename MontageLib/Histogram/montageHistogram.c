@@ -210,7 +210,7 @@ struct mHistogramReturn *mHistogram(char *grayfile, char *histfile, int xminin, 
    }
 
    status = 0;
-   if(fits_read_key(grayfptr, TLONG, "NAXIS1", &naxis1, (char *)NULL, &status))
+   if(fits_read_key(grayfptr, TINT, "NAXIS1", &naxis1, (char *)NULL, &status))
    {
       mHistogram_printFitsError(status);
       strcpy(returnStruct->msg, montage_msgstr);
@@ -219,7 +219,7 @@ struct mHistogramReturn *mHistogram(char *grayfile, char *histfile, int xminin, 
 
 
    status = 0;
-   if(fits_read_key(grayfptr, TLONG, "NAXIS2", &naxis2, (char *)NULL, &status))
+   if(fits_read_key(grayfptr, TINT, "NAXIS2", &naxis2, (char *)NULL, &status))
    {
       mHistogram_printFitsError(status);
       strcpy(returnStruct->msg, montage_msgstr);
