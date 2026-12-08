@@ -93,7 +93,8 @@ jobs:
   rhel9:
     name: RHEL 9 (UBI 9, ${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
-    container: registry.access.redhat.com/ubi9/ubi:latest
+    # UBI 9.9, multi-arch manifest list (x86_64 and aarch64).
+    container: registry.access.redhat.com/ubi9/ubi@sha256:737372cd5a3c4df27e642c932737787c1374241ba616b1dea5277e1a8264f252
     timeout-minutes: 60
     strategy:
       fail-fast: false
