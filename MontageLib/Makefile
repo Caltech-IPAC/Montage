@@ -118,7 +118,7 @@ lib: pgm
 			FitExec/montageFitExec.o \
 			DiffFitExec/montageDiffFitExec.o \
 			ProjExec/montageProjExec.o 
-		$(CC) -shared $(SO_FLAG) -o libmontage.so \
+		$(CC) $(LDFLAGS) -shared $(SO_FLAG) -o libmontage.so \
 			util/checkFile.o util/checkHdr.o util/checkWCS.o \
 			util/debugCheck.o util/filePath.o \
 			Add/montageAdd.o \
