@@ -72,7 +72,7 @@ struct mDiffExecReturn *mDiffExec(char *inpath, char *tblfile, char *template, c
    
    returnStruct = (struct mDiffExecReturn *)malloc(sizeof(struct mDiffExecReturn));
    
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
    returnStruct->status = 1;
 

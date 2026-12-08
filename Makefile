@@ -58,15 +58,15 @@ check-build-mode:
 # CFITSIO_ALLOW_UNPATCHED=1 overrides), 2 if it cannot set up its test file,
 # and 3 if valid data is mishandled. These exit statuses (0 = pass, 1, 2, 3)
 # are defined in tests/cve_vlen_regression.c. The test programs are compiled
-# with $(CC) (make's default, cc); the component Makefiles use gcc, so pass
-# CC=... if cc is not the compiler the build uses.
+# and linked with the same CC, CFLAGS, CPPFLAGS and LDFLAGS as the component
+# Makefiles (defaults in config.make).
 check-system-cfitsio:
 ifeq ($(USE_SYSTEM_CFITSIO),1)
 	@tmp=`mktemp -d` && trap 'rm -rf "$$tmp"' EXIT && \
 	sel="$(cfitsio_selection)" && \
-	if ! $(CC) $(CFITSIO_CFLAGS) -o "$$tmp/version" "$(CURDIR)/tests/cfitsio_system_version.c" $(CFITSIO_LIBS) || \
-	   ! $(CC) $(CFITSIO_CFLAGS) -o "$$tmp/cve" "$(CURDIR)/tests/cve_vlen_regression.c" $(CFITSIO_LIBS); then \
-	    echo "ERROR: cannot compile and link against the system CFITSIO ($$sel). Set CFITSIO_DIR, or put the -I and -L options in CFITSIO_CFLAGS and CFITSIO_LIBS (CPPFLAGS and LDFLAGS are not used)." >&2; exit 1; \
+	if ! $(CC) $(CFLAGS) $(CPPFLAGS) $(CFITSIO_CFLAGS) $(LDFLAGS) -o "$$tmp/version" "$(CURDIR)/tests/cfitsio_system_version.c" $(CFITSIO_LIBS) || \
+	   ! $(CC) $(CFLAGS) $(CPPFLAGS) $(CFITSIO_CFLAGS) $(LDFLAGS) -o "$$tmp/cve" "$(CURDIR)/tests/cve_vlen_regression.c" $(CFITSIO_LIBS); then \
+	    echo "ERROR: cannot compile and link against the system CFITSIO ($$sel). Set CFITSIO_DIR, or put the -I and -L options in CFITSIO_CFLAGS and CFITSIO_LIBS." >&2; exit 1; \
 	fi; \
 	status=0; version=`cd "$$tmp" && ./version` || status=$$?; \
 	if test $$status = 1; then \

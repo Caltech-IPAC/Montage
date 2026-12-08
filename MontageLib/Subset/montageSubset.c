@@ -187,7 +187,7 @@ struct mSubsetReturn *mSubset(char *tblfile, char *template, char *subtbl, int f
 
    returnStruct = (struct mSubsetReturn *)malloc(sizeof(struct mSubsetReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

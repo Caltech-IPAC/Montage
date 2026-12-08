@@ -1,20 +1,13 @@
-.SUFFIXES:
-.SUFFIXES: .c .o
-
+CPPFLAGS +=	-I. -I../../MontageLib -I../../lib/include \
+		-D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 $(CFITSIO_CFLAGS)
+CFLAGS   +=	-std=c99
 CFITSIO_LIBS ?= -lcfitsio
-CC     =	gcc
-MPICC  =
-CFLAGS =	-g -I. -I../../MontageLib -I../../lib/include \
-		-D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -std=c99 $(CFITSIO_CFLAGS)
-LIBS   =	-L../../lib -lwcs $(CFITSIO_LIBS) -lpixbounds -lm
+LIBS      =	-L../../lib -lwcs $(CFITSIO_LIBS) -lpixbounds -lm
 
-.c.o:
-		$(CC) $(CFLAGS)  -c  $*.c
+all: mHiPSTiles
 
-all:		mHiPSTiles
-
-mHiPSTiles:	mHiPSTiles.o
-		$(CC) -o mHiPSTiles mHiPSTiles.o $(LIBS)
+mHiPSTiles: mHiPSTiles.o
+	$(CC) $(LDFLAGS) -o $@ $^ $(LIBS)
 
 install:
 		cp mHiPSTiles ../../bin

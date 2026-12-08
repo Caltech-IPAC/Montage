@@ -115,7 +115,7 @@ struct mAddMemReturn *mAddMem(char *path, char *table_file, char *template_file,
 
    returnStruct = (struct mAddMemReturn *)malloc(sizeof(struct mAddMemReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

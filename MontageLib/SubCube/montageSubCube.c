@@ -135,7 +135,7 @@ struct mSubCubeReturn *mSubCube(int mode, char *infile, char *outfile, double ra
 
    returnStruct = (struct mSubCubeReturn *)malloc(sizeof(struct mSubCubeReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

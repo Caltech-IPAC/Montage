@@ -222,7 +222,7 @@ struct mTANHdrReturn *mTANHdr(char *origtmpl, char *newtmpl, int orderin, int ma
 
    returnStruct = (struct mTANHdrReturn *)malloc(sizeof(struct mTANHdrReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

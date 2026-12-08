@@ -1,6 +1,7 @@
 #!/bin/sh
-# ./configure writes only the install prefix (config.make); the CFITSIO
-# selection lives in the tracked cfitsio.make and must survive it:
+# ./configure rewrites config.make (the install prefix and the default
+# compiler flags); the CFITSIO selection lives in the tracked cfitsio.make
+# and must survive it, and the default CFLAGS must still apply:
 # after ./configure, CFITSIO_DIR still selects and probes a system CFITSIO,
 # and the default build still links -lcfitsio.
 #
@@ -53,7 +54,7 @@ fi
 
 mk() {
     env -u USE_SYSTEM_CFITSIO -u CFITSIO_CFLAGS -u CFITSIO_LIBS -u CFITSIO_DIR \
-        -u CFITSIO_STATIC -u CFITSIO_ALLOW_UNPATCHED \
+        -u CFITSIO_STATIC -u CFITSIO_ALLOW_UNPATCHED -u CFLAGS \
         -u MAKEFLAGS -u MFLAGS -u MAKELEVEL -u GNUMAKEFLAGS \
         make -s -C "$t" -f Makefile -f "$tmp/print.mk" "$@" 2>&1
 }
@@ -62,6 +63,11 @@ out=$(mk print-montage_prefix)
 [ "$out" = "montage_prefix=$tmp/install" ] || {
     echo "FAIL: ./configure prefix not used: $out" >&2; exit 1; }
 echo "ok   ./configure set the install prefix"
+
+out=$(mk print-CFLAGS)
+[ "$out" = "CFLAGS=-Wall -g -O2" ] || {
+    echo "FAIL: ./configure dropped the default CFLAGS: $out" >&2; exit 1; }
+echo "ok   ./configure keeps the default CFLAGS"
 
 out=$(mk print-CFITSIO_LIBS)
 [ "$out" = "CFITSIO_LIBS=-lcfitsio" ] || {

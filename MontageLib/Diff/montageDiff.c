@@ -156,7 +156,7 @@ struct mDiffReturn *mDiff(char *input_file1, char *input_file2, char *ofile, cha
 
    returnStruct = (struct mDiffReturn *)malloc(sizeof(struct mDiffReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

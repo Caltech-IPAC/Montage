@@ -77,7 +77,7 @@ struct mDiffFitReturn *mDiffFit(char *fname1, char *fname2, char *diffname, char
 
    returnStruct = (struct mDiffFitReturn *)malloc(sizeof(struct mDiffFitReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
    returnStruct->status = 1;
 

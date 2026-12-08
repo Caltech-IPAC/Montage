@@ -124,7 +124,7 @@ struct mSubHdrReturn *mSubHdr(char *infile, char *outfile, double ra, double dec
 
    returnStruct = (struct mSubHdrReturn *)malloc(sizeof(struct mSubHdrReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

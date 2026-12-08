@@ -134,7 +134,7 @@ struct mBestImageReturn *mBestImage(char *tblfile, double ra, double dec, int de
 
    returnStruct = (struct mBestImageReturn *)malloc(sizeof(struct mBestImageReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

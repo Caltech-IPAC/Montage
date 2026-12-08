@@ -118,7 +118,7 @@ struct mPutHdrReturn *mPutHdr(char *input_file, char *output_file, char *templat
 
    returnStruct = (struct mPutHdrReturn *)malloc(sizeof(struct mPutHdrReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

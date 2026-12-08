@@ -205,7 +205,7 @@ struct mSubimageReturn *mSubimage(char *infile, char *outfile, double ra, double
 
    returnStruct = (struct mSubimageReturn *)malloc(sizeof(struct mSubimageReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

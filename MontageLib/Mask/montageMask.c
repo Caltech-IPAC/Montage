@@ -78,7 +78,7 @@ struct mMaskReturn *mMask(char *infile, char *outfile, char *boxfile, int hdu, i
 
    returnStruct = (struct mMaskReturn *)malloc(sizeof(struct mMaskReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

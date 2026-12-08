@@ -75,7 +75,7 @@ struct mCoordReturn * mCoord(char *imgfile, int hdu, int plane3, int plane4,
 
    returnStruct = (struct mCoordReturn *)malloc(sizeof(struct mCoordReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

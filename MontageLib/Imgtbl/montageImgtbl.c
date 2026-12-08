@@ -218,7 +218,7 @@ struct mImgtblReturn *mImgtbl(char *pathnamein, char *tblname,
 
    returnStruct = (struct mImgtblReturn *)malloc(sizeof(struct mImgtblReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

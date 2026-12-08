@@ -176,7 +176,7 @@ struct mShrinkReturn *mShrink(char *input_file, char *output_file, double shrink
 
    returnStruct = (struct mShrinkReturn *)malloc(sizeof(struct mShrinkReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

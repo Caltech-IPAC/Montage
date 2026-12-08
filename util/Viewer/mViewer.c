@@ -2197,11 +2197,11 @@ int main(int argc, char **argv)
          if(nowcs)
          {
             status = 0;
-            if(fits_read_key(redfptr, TLONG, "NAXIS1", &naxis1, (char *)NULL, &status))
+            if(fits_read_key(redfptr, TINT, "NAXIS1", &naxis1, (char *)NULL, &status))
                printFitsError(status);
 
             status = 0;
-            if(fits_read_key(redfptr, TLONG, "NAXIS2", &naxis2, (char *)NULL, &status))
+            if(fits_read_key(redfptr, TINT, "NAXIS2", &naxis2, (char *)NULL, &status))
                printFitsError(status);
 
             wcs = wcsfake(naxis1, naxis2);
@@ -2355,11 +2355,11 @@ int main(int argc, char **argv)
          if(nowcs)
          {
             status = 0;
-            if(fits_read_key(greenfptr, TLONG, "NAXIS1", &naxis1, (char *)NULL, &status))
+            if(fits_read_key(greenfptr, TINT, "NAXIS1", &naxis1, (char *)NULL, &status))
                printFitsError(status);
 
             status = 0;
-            if(fits_read_key(greenfptr, TLONG, "NAXIS2", &naxis2, (char *)NULL, &status))
+            if(fits_read_key(greenfptr, TINT, "NAXIS2", &naxis2, (char *)NULL, &status))
                printFitsError(status);
 
             wcs = wcsfake(naxis1, naxis2);
@@ -2451,11 +2451,11 @@ int main(int argc, char **argv)
          if(nowcs)
          {
             status = 0;
-            if(fits_read_key(bluefptr, TLONG, "NAXIS1", &naxis1, (char *)NULL, &status))
+            if(fits_read_key(bluefptr, TINT, "NAXIS1", &naxis1, (char *)NULL, &status))
                printFitsError(status);
 
             status = 0;
-            if(fits_read_key(bluefptr, TLONG, "NAXIS2", &naxis2, (char *)NULL, &status))
+            if(fits_read_key(bluefptr, TINT, "NAXIS2", &naxis2, (char *)NULL, &status))
                printFitsError(status);
 
             wcs = wcsfake(naxis1, naxis2);
@@ -3331,11 +3331,11 @@ int main(int argc, char **argv)
          if(nowcs)
          {
             status = 0;
-            if(fits_read_key(grayfptr, TLONG, "NAXIS1", &naxis1, (char *)NULL, &status))
+            if(fits_read_key(grayfptr, TINT, "NAXIS1", &naxis1, (char *)NULL, &status))
                printFitsError(status);
 
             status = 0;
-            if(fits_read_key(grayfptr, TLONG, "NAXIS2", &naxis2, (char *)NULL, &status))
+            if(fits_read_key(grayfptr, TINT, "NAXIS2", &naxis2, (char *)NULL, &status))
                printFitsError(status);
 
             wcs = wcsfake(naxis1, naxis2);

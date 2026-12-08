@@ -361,7 +361,7 @@ struct mProjectReturn *mProject(char *input_file, char *ofile, char *template_fi
 
    returnStruct = (struct mProjectReturn *)malloc(sizeof(struct mProjectReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;

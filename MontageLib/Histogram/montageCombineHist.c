@@ -101,7 +101,7 @@ struct mCombineHistReturn *mCombineHist(char **histfile, int nhist, char *minstr
 
    returnStruct = (struct mCombineHistReturn *)malloc(sizeof(struct mCombineHistReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
    returnStruct->status = 1;
 

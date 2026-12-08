@@ -65,7 +65,7 @@ pgm:
 		(cd FitExec       && $(MAKE) && $(MAKE) install)
 		(cd ProjExec      && $(MAKE) && $(MAKE) install)
 
-lib:
+lib: pgm
 		rm -f libmontage.a libmontage.so libmontagepy.so
 		ar q  libmontage.a \
 			util/checkFile.o util/checkHdr.o util/checkWCS.o \
@@ -118,7 +118,7 @@ lib:
 			FitExec/montageFitExec.o \
 			DiffFitExec/montageDiffFitExec.o \
 			ProjExec/montageProjExec.o 
-		gcc -shared $(SO_FLAG) -o libmontage.so \
+		$(CC) $(LDFLAGS) -shared $(SO_FLAG) -o libmontage.so \
 			util/checkFile.o util/checkHdr.o util/checkWCS.o \
 			util/debugCheck.o util/filePath.o \
 			Add/montageAdd.o \
@@ -170,11 +170,14 @@ lib:
 			DiffFitExec/montageDiffFitExec.o \
 			ProjExec/montageProjExec.o 
 
-pythonlibs:
+# pythonlibs copies objects that pgm builds. In system mode it only
+# refuses, so it must not build pgm first.
 ifeq ($(USE_SYSTEM_CFITSIO),1)
+pythonlibs:
 		@echo "ERROR: pythonlibs (the MontagePy wheel objects) needs the bundled CFITSIO; rebuild with USE_SYSTEM_CFITSIO=0 after 'make clean'." >&2
 		@exit 1
-endif
+else
+pythonlibs: pgm
 		rm -f ../python/MontagePy/lib/*.o
 		mkdir -p ../python/MontagePy/lib
 		cp util/checkFile.o util/checkHdr.o util/checkWCS.o \
@@ -267,9 +270,10 @@ endif
 
 		cp ../lib/src/two_plane_v1.1/distort.o       ../python/MontagePy/lib/two_plane_distort.o
 		cp ../lib/src/wcssubs3.9.0_montage/distort.o ../python/MontagePy/lib/distort.o
+endif
 
 doc:
-			gcc -o mLibDoc mLibDoc.c
+			$(CC) -o mLibDoc mLibDoc.c
 			mLibDoc Add
 			mLibDoc AddCube
 			mLibDoc AddMem
@@ -317,7 +321,7 @@ doc:
 			mLibDoc ProjExec
 
 jupyter:
-			gcc -o mJupyter mJupyter.c -I../lib/include -L ../lib -lsvc
+			$(CC) -o mJupyter mJupyter.c -I../lib/include -L ../lib -lsvc
 			mJupyter Add
 			mJupyter AddCube
 			mJupyter AddMem

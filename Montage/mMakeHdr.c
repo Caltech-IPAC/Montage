@@ -613,6 +613,12 @@ int main(int argc, char **argv)
       input.sys   = EQUJ;
       input.epoch = 2000.;
 
+      /* A table without these keywords must not inherit */
+      /* text from an earlier table.                     */
+
+      epochStr[0] = '\0';
+      csysStr [0] = '\0';
+
 
       /* Equinox */
 
@@ -713,9 +719,9 @@ int main(int argc, char **argv)
             input.epoch = 2000.;
       }
 
-      if(csysStr[strlen(csysStr)-1] == 'j')
+      if(strlen(csysStr) > 0 && csysStr[strlen(csysStr)-1] == 'j')
          refsys = 'j';
-      else if(csysStr[strlen(csysStr)-1] == 'j')
+      else if(strlen(csysStr) > 0 && csysStr[strlen(csysStr)-1] == 'b')
          refsys = 'b';
 
       if(strncmp(csysStr, "eq", 2) == 0 && refsys == 'j') input.sys = EQUJ;

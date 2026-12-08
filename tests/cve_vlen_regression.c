@@ -16,7 +16,8 @@
  *
  * Exit status:
  *   0  patched: valid strings accepted, the oversized string rejected
- *   1  unpatched: the oversized string was not rejected by the fix
+ *   1  unpatched: the oversized string was not rejected by the fix, or
+ *      reading it crashed
  *   2  setup failure: memory, or the test file could not be written/opened
  *   3  valid data mishandled: the short string was not read back intact,
  *      or the 28800-byte string was rejected
@@ -24,6 +25,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <unistd.h>
 #include "fitsio.h"
 
 #define TEST_FITS_FILE "cve_vlen_test.fits"
@@ -53,6 +57,8 @@ int main(void)
     int       close_status = 0;
     int       anynull = 0;
     int       result = SETUP_FAILURE;
+    int       wstatus = 0;
+    pid_t     pid;
     size_t    ii;
 
     char *ttype[] = { "VARSTR" };
@@ -121,18 +127,46 @@ int main(void)
     }
     puts("ok   a 28800-byte variable-length string is accepted");
 
-    /* Row 3: the oversized string must be rejected by the fix. */
-    ffcmsg();
-    ffgcvs(f, 1, 3, 1, 1, NULL, results, &anynull, &status);
-    if (status != READ_ERROR || !guard_message_seen()) {
-        fprintf(stderr, "FAIL: a %d-byte string was not rejected by the CVE-2026-115504 "
-                "check (status=%d, expected READ_ERROR %d with \"" GUARD_MSG "\")\n",
-                OVERSIZE, status, READ_ERROR);
-        result = UNPATCHED;
+    /* Row 3: the oversized string must be rejected by the fix. Without
+       the fix the read overruns CFITSIO's buffer, which may crash rather
+       than return (it does on aarch64), so it runs in a child process and
+       a crash counts as unpatched. */
+    fflush(stdout);
+    fflush(stderr);
+    pid = fork();
+    if (pid < 0) {
+        fprintf(stderr, "SETUP FAILURE: fork\n");
         goto cleanup;
     }
-    puts("ok   a 28801-byte variable-length string is rejected (" GUARD_MSG ")");
-    result = PATCHED;
+    if (pid == 0) {
+        ffcmsg();
+        ffgcvs(f, 1, 3, 1, 1, NULL, results, &anynull, &status);
+        if (status != READ_ERROR || !guard_message_seen()) {
+            fprintf(stderr, "FAIL: a %d-byte string was not rejected by the CVE-2026-115504 "
+                    "check (status=%d, expected READ_ERROR %d with \"" GUARD_MSG "\")\n",
+                    OVERSIZE, status, READ_ERROR);
+            fflush(stderr);
+            _exit(UNPATCHED);
+        }
+        puts("ok   a 28801-byte variable-length string is rejected (" GUARD_MSG ")");
+        fflush(stdout);
+        _exit(PATCHED);
+    }
+    if (waitpid(pid, &wstatus, 0) != pid) {
+        fprintf(stderr, "SETUP FAILURE: waitpid\n");
+        goto cleanup;
+    }
+    if (WIFSIGNALED(wstatus)) {
+        fprintf(stderr, "FAIL: reading a %d-byte string crashed (signal %d); "
+                "the CVE-2026-115504 check is missing\n", OVERSIZE, WTERMSIG(wstatus));
+        result = UNPATCHED;
+    }
+    else if (WIFEXITED(wstatus) && WEXITSTATUS(wstatus) == PATCHED)
+        result = PATCHED;
+    else if (WIFEXITED(wstatus) && WEXITSTATUS(wstatus) == UNPATCHED)
+        result = UNPATCHED;
+    else
+        fprintf(stderr, "SETUP FAILURE: the oversized-read child exited unexpectedly\n");
 
 cleanup:
     /* A close error is not reported: result already holds the outcome. */

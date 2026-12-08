@@ -195,7 +195,7 @@ struct mProjExecReturn *mProjExec(char *inpath, char *tblfile, char *template, c
 
    returnStruct = (struct mProjExecReturn *)malloc(sizeof(struct mProjExecReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
    returnStruct->status = 1;
 

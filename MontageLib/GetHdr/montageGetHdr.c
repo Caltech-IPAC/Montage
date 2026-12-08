@@ -77,7 +77,7 @@ struct mGetHdrReturn *mGetHdr(char *infile, char *hdrfile, int hdu, int htmlMode
 
    returnStruct = (struct mGetHdrReturn *)malloc(sizeof(struct mGetHdrReturn));
 
-   memset((void *)returnStruct, 0, sizeof(returnStruct));
+   memset((void *)returnStruct, 0, sizeof(*returnStruct));
 
 
    returnStruct->status = 1;
