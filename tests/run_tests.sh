@@ -26,6 +26,7 @@ for t in \
     cfitsio_bundled.sh \
     fits_pipeline.sh \
     uninit_buffers.sh \
+    makehdr_stack.sh \
     wheel_objects.sh \
     system_cfitsio.sh \
     system_cfitsio_pkgconfig.sh \
