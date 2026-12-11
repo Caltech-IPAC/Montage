@@ -555,6 +555,8 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
 
    char     *header;
 
+   int       hdutype;
+
    char     *ptr;
 
    FILE     *jpegfp = (FILE *)NULL;
@@ -1206,9 +1208,15 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
 
             if(hdu > 0)
             {
-               if(fits_movabs_hdu(grayfptr, hdu+1, NULL, &status))
+               if(fits_movabs_hdu(grayfptr, hdu+1, &hdutype, &status))
                {
                   sprintf(returnStruct->msg, "Can't find HDU %d", hdu);
+                  return returnStruct;
+               }
+
+               if(hdutype != IMAGE_HDU)
+               {
+                  sprintf(returnStruct->msg, "HDU %d is not an image", hdu);
                   return returnStruct;
                }
             }
@@ -1299,9 +1307,15 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
 
             if(hdu > 0)
             {
-               if(fits_movabs_hdu(redfptr, hdu+1, NULL, &status))
+               if(fits_movabs_hdu(redfptr, hdu+1, &hdutype, &status))
                {
                   sprintf(returnStruct->msg, "Can't find HDU %d", hdu);
+                  return returnStruct;
+               }
+
+               if(hdutype != IMAGE_HDU)
+               {
+                  sprintf(returnStruct->msg, "HDU %d is not an image", hdu);
                   return returnStruct;
                }
             }
@@ -1392,9 +1406,15 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
 
             if(hdu > 0)
             {
-               if(fits_movabs_hdu(greenfptr, hdu+1, NULL, &status))
+               if(fits_movabs_hdu(greenfptr, hdu+1, &hdutype, &status))
                {
                   sprintf(returnStruct->msg, "Can't find HDU %d", hdu);
+                  return returnStruct;
+               }
+
+               if(hdutype != IMAGE_HDU)
+               {
+                  sprintf(returnStruct->msg, "HDU %d is not an image", hdu);
                   return returnStruct;
                }
             }
@@ -1485,9 +1505,15 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
 
             if(hdu > 0)
             {
-               if(fits_movabs_hdu(bluefptr, hdu+1, NULL, &status))
+               if(fits_movabs_hdu(bluefptr, hdu+1, &hdutype, &status))
                {
                   sprintf(returnStruct->msg, "Can't find HDU %d", hdu);
+                  return returnStruct;
+               }
+
+               if(hdutype != IMAGE_HDU)
+               {
+                  sprintf(returnStruct->msg, "HDU %d is not an image", hdu);
                   return returnStruct;
                }
             }
@@ -3256,9 +3282,15 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
 
             if(hdu > 0)
             {
-               if(fits_movabs_hdu(grayfptr, hdu+1, NULL, &status))
+               if(fits_movabs_hdu(grayfptr, hdu+1, &hdutype, &status))
                {
                   sprintf(returnStruct->msg, "Can't find HDU %d", hdu);
+                  return returnStruct;
+               }
+
+               if(hdutype != IMAGE_HDU)
+               {
+                  sprintf(returnStruct->msg, "HDU %d is not an image", hdu);
                   return returnStruct;
                }
             }
@@ -3387,9 +3419,15 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
             {
                redhdu = hdu;
 
-               if(fits_movabs_hdu(redfptr, hdu+1, NULL, &status))
+               if(fits_movabs_hdu(redfptr, hdu+1, &hdutype, &status))
                {
                   sprintf(returnStruct->msg, "Can't find HDU %d", hdu);
+                  return returnStruct;
+               }
+
+               if(hdutype != IMAGE_HDU)
+               {
+                  sprintf(returnStruct->msg, "HDU %d is not an image", hdu);
                   return returnStruct;
                }
             }
@@ -3514,9 +3552,15 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
 
             if(hdu > 0)
             {
-               if(fits_movabs_hdu(greenfptr, hdu+1, NULL, &status))
+               if(fits_movabs_hdu(greenfptr, hdu+1, &hdutype, &status))
                {
                   sprintf(returnStruct->msg, "Can't find HDU %d", hdu);
+                  return returnStruct;
+               }
+
+               if(hdutype != IMAGE_HDU)
+               {
+                  sprintf(returnStruct->msg, "HDU %d is not an image", hdu);
                   return returnStruct;
                }
             }
@@ -3642,9 +3686,15 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
 
             if(hdu > 0)
             {
-               if(fits_movabs_hdu(bluefptr, hdu+1, NULL, &status))
+               if(fits_movabs_hdu(bluefptr, hdu+1, &hdutype, &status))
                {
                   sprintf(returnStruct->msg, "Can't find HDU %d", hdu);
+                  return returnStruct;
+               }
+
+               if(hdutype != IMAGE_HDU)
+               {
+                  sprintf(returnStruct->msg, "HDU %d is not an image", hdu);
                   return returnStruct;
                }
             }
@@ -3987,6 +4037,7 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
          if(nowcs)
          {
             status = 0;
+            naxisl = 0;  /* stays 0 if the keyword is missing (an HDU without data) */
             if(fits_read_key(redfptr, TLONG, "NAXIS1", &naxisl, (char *)NULL, &status))
                mViewer_printFitsError(status);
 
@@ -4000,6 +4051,7 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
             }
 
             status = 0;
+            naxisl = 0;  /* stays 0 if the keyword is missing (an HDU without data) */
             if(fits_read_key(redfptr, TLONG, "NAXIS2", &naxisl, (char *)NULL, &status))
                mViewer_printFitsError(status);
 
@@ -4185,6 +4237,7 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
          if(nowcs)
          {
             status = 0;
+            naxisl = 0;  /* stays 0 if the keyword is missing (an HDU without data) */
             if(fits_read_key(greenfptr, TLONG, "NAXIS1", &naxisl, (char *)NULL, &status))
                mViewer_printFitsError(status);
 
@@ -4198,6 +4251,7 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
             }
 
             status = 0;
+            naxisl = 0;  /* stays 0 if the keyword is missing (an HDU without data) */
             if(fits_read_key(greenfptr, TLONG, "NAXIS2", &naxisl, (char *)NULL, &status))
                mViewer_printFitsError(status);
 
@@ -4300,6 +4354,7 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
          if(nowcs)
          {
             status = 0;
+            naxisl = 0;  /* stays 0 if the keyword is missing (an HDU without data) */
             if(fits_read_key(bluefptr, TLONG, "NAXIS1", &naxisl, (char *)NULL, &status))
                mViewer_printFitsError(status);
 
@@ -4313,6 +4368,7 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
             }
 
             status = 0;
+            naxisl = 0;  /* stays 0 if the keyword is missing (an HDU without data) */
             if(fits_read_key(bluefptr, TLONG, "NAXIS2", &naxisl, (char *)NULL, &status))
                mViewer_printFitsError(status);
 
@@ -4788,12 +4844,12 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
 
       if(outType == JPEG)
       {
-         jpegData = (JSAMPROW *)malloc(ny * sizeof (JSAMPROW));
-         jpegOvly = (JSAMPROW *)malloc(ny * sizeof (JSAMPROW));
+         jpegData = (JSAMPROW *)calloc(ny, sizeof (JSAMPROW));
+         jpegOvly = (JSAMPROW *)calloc(ny, sizeof (JSAMPROW));
       }
 
-      ovlyweight = (double  **)malloc(ny * sizeof (double *));
-      ovlylock   = (int     **)malloc(ny * sizeof (int    *));
+      ovlyweight = (double  **)calloc(ny, sizeof (double *));
+      ovlylock   = (int     **)calloc(ny, sizeof (int    *));
 
       for(jj=0; jj<ny; ++jj)
       {
@@ -5350,6 +5406,7 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
          if(nowcs)
          {
             status = 0;
+            naxisl = 0;  /* stays 0 if the keyword is missing (an HDU without data) */
             if(fits_read_key(grayfptr, TLONG, "NAXIS1", &naxisl, (char *)NULL, &status))
                mViewer_printFitsError(status);
 
@@ -5363,6 +5420,7 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
             }
 
             status = 0;
+            naxisl = 0;  /* stays 0 if the keyword is missing (an HDU without data) */
             if(fits_read_key(grayfptr, TLONG, "NAXIS2", &naxisl, (char *)NULL, &status))
                mViewer_printFitsError(status);
 
@@ -5707,8 +5765,8 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
 
       if(outType == JPEG)
       {
-         jpegData = (JSAMPROW *)malloc(ny * sizeof (JSAMPROW));
-         jpegOvly = (JSAMPROW *)malloc(ny * sizeof (JSAMPROW));
+         jpegData = (JSAMPROW *)calloc(ny, sizeof (JSAMPROW));
+         jpegOvly = (JSAMPROW *)calloc(ny, sizeof (JSAMPROW));
       }
 
       else if(outType == PNG)
@@ -5756,8 +5814,8 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
          }
       }
       
-      ovlyweight = (double  **)malloc(ny * sizeof (double *));
-      ovlylock   = (int     **)malloc(ny * sizeof (int    *));
+      ovlyweight = (double  **)calloc(ny, sizeof (double *));
+      ovlylock   = (int     **)calloc(ny, sizeof (int    *));
 
       for(jj=0; jj<ny; ++jj)
       {
@@ -7069,7 +7127,7 @@ struct mViewerReturn *mViewer(char *params, char *outFile, int mode, char *outFm
 
 void mViewer_memCleanup()
 {
-   int i;
+   unsigned int i;
 
    if(mViewer_debug)
    {
@@ -7077,43 +7135,31 @@ void mViewer_memCleanup()
       fflush(stdout);
    }
 
-   if(isRGB)
-   {
-      free(rfitsbuf);
-      free(gfitsbuf);
-      free(bfitsbuf);
-   }
-   else
-      free(fitsbuf);
+   /* Free every buffer whatever mode allocated it and reset each pointer, so */
+   /* an early return in a later call never frees a previous call's memory.   */
 
-   if(outType == JPEG)
-   {
-      for(i=0; i<ny; ++i)
-      {
-         free(jpegData[i]);
-         free(jpegOvly[i]);
-      }
-
-      free(jpegData);
-      free(jpegOvly);
-   }
-
-   else if(outType == PNG)
-   {
-      free(pngData);
-      free(pngOvly);
-   }
+   free(fitsbuf);  fitsbuf  = (double *)NULL;
+   free(rfitsbuf); rfitsbuf = (double *)NULL;
+   free(gfitsbuf); gfitsbuf = (double *)NULL;
+   free(bfitsbuf); bfitsbuf = (double *)NULL;
 
    for(i=0; i<ny; ++i)
    {
-      free(ovlyweight[i]);
-      free(ovlylock  [i]);
+      if(jpegData)   free(jpegData[i]);
+      if(jpegOvly)   free(jpegOvly[i]);
+      if(ovlyweight) free(ovlyweight[i]);
+      if(ovlylock)   free(ovlylock  [i]);
    }
 
-   free(ovlyweight);
-   free(ovlylock);
+   free(jpegData);   jpegData   = (JSAMPROW *)NULL;
+   free(jpegOvly);   jpegOvly   = (JSAMPROW *)NULL;
+   free(pngData);    pngData    = (unsigned char *)NULL;
+   free(pngOvly);    pngOvly    = (unsigned char *)NULL;
+   free(ovlyweight); ovlyweight = (double **)NULL;
+   free(ovlylock);   ovlylock   = (int **)NULL;
 
    wcsfree(wcs);
+   wcs = (struct WorldCoor *)NULL;
 }
 
 
