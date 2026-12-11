@@ -48,8 +48,10 @@ be used to build custom wheels locally. See the
 [MontagePy README](python/MontagePy/README.md) for installation
 instructions.
 
-The Montage 8.0 release is git tag "v8.0". The Montage 6.0 release can
-be accessed via git tag "v6.1".
+The latest Montage release, 8.0.1, is git tag "v8.0.1"; it fixes
+mViewer crashes in repeated MontagePy calls. The Montage 8.0 release
+is git tag "v8.0", and the Montage 6.0 release can be accessed via
+git tag "v6.1".
 
 --------------
 

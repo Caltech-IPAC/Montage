@@ -2,6 +2,21 @@
 Montage Release Change History
 
 
+8.0.1 11Dec2026    mViewer no longer crashes when it is called more than
+                   once in the same process, as MontagePy always calls it.
+                   After one successful call, a later call that failed
+                   early (for example on an HDU without data) freed the
+                   same buffers again and aborted the process; asking for
+                   a table HDU segfaulted; and an HDU without data could
+                   render garbage instead of returning "NAXIS1 is zero.".
+                   mViewer now returns "HDU n is not an image" for a
+                   table HDU.  bin/mViewer links the bundled freetype
+                   statically, so it no longer needs, or silently uses,
+                   a system libfreetype.
+
+                   MontagePy 2.4.1 carries the mViewer fixes.
+
+
 8.0   08Dec2026    Version 8.0 is mostly about building, testing and
                    security rather than new modules, but the build changes
                    are large enough to warrant a new major version.
