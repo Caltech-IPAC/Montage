@@ -27,6 +27,7 @@ for t in \
     fits_pipeline.sh \
     uninit_buffers.sh \
     makehdr_stack.sh \
+    viewer_repeat.sh \
     wheel_objects.sh \
     system_cfitsio.sh \
     system_cfitsio_pkgconfig.sh \
